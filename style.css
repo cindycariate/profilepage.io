@@ -1,0 +1,245 @@
+/* Overall Professional Look */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f8f4f0; /* Soft, creamy white background */
+  color: #3b2c24; /* Dark, readable brown for text */
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-family: "Montserrat", sans-serif;
+  color: #8b5e3c; /* Warm, inviting brown */
+  font-size: 2.5rem;
+  position: relative;
+  display: inline-block;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+h1:hover {
+  transform: scale(1.05);
+}
+
+/* Bubble Effect using ::before */
+h1::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -20px;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(
+    185,
+    148,
+    120,
+    0.5
+  ); /* Lighter accent color with transparency */
+  border-radius: 50% 20% 50% 20%;
+  z-index: -1;
+  transition: transform 0.5s ease;
+  transform: scale(0.8);
+}
+
+h1:hover::before {
+  transform: scale(1.1) rotate(5deg);
+}
+
+h2,
+h3 {
+  font-family: "Montserrat", sans-serif;
+  color: #3b2c24; /* Consistent text color */
+}
+
+/* --- */
+/* Unique Navigation Bar with Underline Effect */
+nav {
+  background: #4e3a32;
+  padding: 1rem 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+nav ul li a {
+  color: #d2b48c; /* Text color */
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #8b5e3c; /* Primary accent color */
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #b99478; /* Lighter accent color on hover */
+}
+
+nav ul li a:hover::after {
+  transform: scaleX(1);
+}
+
+/* --- */
+/* Header Section */
+header {
+  background: linear-gradient(
+    135deg,
+    #f8f4f0,
+    #e6e9ed
+  ); /* Gradient using light colors */
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* --- */
+/* Group Photo with Glowing Ring Animation */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(139, 94, 60, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(139, 94, 60, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(139, 94, 60, 0);
+  }
+}
+
+.group-photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 5px solid #8b5e3c; /* Primary accent color */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: pulse-glow 2s infinite;
+}
+
+.group-photo:hover {
+  transform: scale(1.05) rotate(5deg);
+  animation: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.mission-statement {
+  max-width: 600px;
+  font-style: italic;
+  color: #3b2c24; /* Consistent text color */
+  text-align: center;
+  font-weight: 300;
+  padding: 20px;
+  border: 2px solid rgba(139, 94, 60, 0.2); /* Accent color with transparency */
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(139, 94, 60, 0.1);
+  animation: none; /* Removed animation for a cleaner look */
+}
+
+/* --- */
+/* Main Content */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.members {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.members-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+/* --- */
+/* Professional Member Cards with Shadow Hover */
+.member-card {
+  background: #ffffff; /* Clean white background for cards */
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  flex-basis: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.member-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.member-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #d2b48c; /* Border color to match background */
+  margin-bottom: 10px;
+  object-fit: cover;
+  transition: border-color 0.3s ease;
+}
+
+.member-card:hover img {
+  border-color: #8b5e3c; /* Primary accent color on hover */
+}
+
+.member-card h3 {
+  margin: 10px 0 5px;
+  color: #3b2c24; /* Consistent text color */
+}
+
+.member-card p {
+  color: #3b2c24;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* --- */
+/* Footer */
+footer {
+  background: #4e3a32; /* Deep brown for the footer */
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-top: 4rem;
+}
+
+footer a {
+  color: #b99478; /* Lighter accent color for links */
+  text-decoration: none;
+}
